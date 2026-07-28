@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe — [smoke] v94</title>
+  <style>
+    /* ── Reset & base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+    }
+
+    /* ── Page header ──────────────────────────────── */
+    .page-header {
+      max-width: 900px;
+      margin: 0 auto 48px;
+      border-bottom: 2px solid #c0c8d8;
+      padding-bottom: 20px;
+    }
+    .page-header h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #555e7a;
+    }
+    .page-header p {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #7a84a0;
+    }
+
+    /* ── Section labels ───────────────────────────── */
+    .section {
+      max-width: 900px;
+      margin: 0 auto 56px;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8892b0;
+      margin-bottom: 12px;
+    }
+
+    /* ── Annotation pill ──────────────────────────── */
+    .annot {
+      display: inline-block;
+      background: #ffe066;
+      color: #5a4000;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin: 4px 2px;
+      vertical-align: middle;
+    }
+
+    /* ── Device frame ─────────────────────────────── */
+    .device-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .device-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .device-label {
+      font-size: 0.75rem;
+      color: #7a84a0;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Desktop browser chrome */
+    .browser-chrome {
+      width: 600px;
+      border-radius: 10px 10px 0 0;
+      background: #e2e6ef;
+      border: 1.5px solid #b0bcd0;
+      border-bottom: none;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .browser-dots {
+      display: flex; gap: 5px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .dot-r { background: #ff6059; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+    .browser-bar {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #c0cad8;
+      border-radius: 4px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      font-size: 0.7rem;
+      color: #8892b0;
+    }
+    .browser-viewport {
+      width: 600px;
+      height: 340px;
+      background: #ffffff;
+      border: 1.5px solid #b0bcd0;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .browser-tab {
+      position: absolute;
+      top: -28px;
+      left: 0;
+      background: #fff;
+      border: 1.5px solid #b0bcd0;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      font-size: 0.7rem;
+      padding: 4px 12px;
+      color: #3a4060;
+      font-weight: 600;
+    }
+
+    /* Mobile frame */
+    .mobile-frame {
+      width: 180px;
+      border: 2.5px solid #b0bcd0;
+      border-radius: 28px;
+      background: #e2e6ef;
+      padding: 18px 6px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .mobile-notch {
+      width: 50px;
+      height: 8px;
+      background: #b0bcd0;
+      border-radius: 4px;
+      margin: 0 auto 10px;
+    }
+    .mobile-viewport {
+      background: #ffffff;
+      border-radius: 6px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-home {
+      width: 28px; height: 4px;
+      background: #b0bcd0;
+      border-radius: 2px;
+      margin: 8px auto 0;
+    }
+
+    /* ── Greeting content inside frames ──────────── */
+    .hi-text {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: -0.02em;
+    }
+    .hi-text-sm {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: -0.01em;
+    }
+
+    /* Dark mode version */
+    .dark-vp {
+      background: #111111 !important;
+    }
+    .hi-text-dark {
+      color: #f0f0f0;
+    }
+
+    /* ── Annotations list ─────────────────────────── */
+    .annot-list {
+      background: #fff;
+      border: 1.5px solid #dce2ef;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .annot-list h3 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8892b0;
+      margin-bottom: 10px;
+    }
+    .annot-list ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .annot-list li {
+      font-size: 0.82rem;
+      color: #3a4060;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .annot-list li .tag {
+      background: #e8f0ff;
+      color: #3355cc;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ── Spec summary table ───────────────────────── */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #fff;
+      border: 1.5px solid #dce2ef;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .spec-table th {
+      background: #f5f7fb;
+      text-align: left;
+      padding: 8px 14px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8892b0;
+      border-bottom: 1px solid #dce2ef;
+    }
+    .spec-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid #eef1f8;
+      color: #3a4060;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .pass { color: #1a9e5a; font-weight: 600; }
+    .code {
+      font-family: monospace;
+      background: #f0f2f8;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.8rem;
+    }
+
+    /* ── Divider ──────────────────────────────────── */
+    .divider {
+      max-width: 900px;
+      margin: 0 auto 48px;
+      border: none;
+      border-top: 1px solid #dce2ef;
+    }
+
+    @media (max-width: 680px) {
+      .browser-chrome, .browser-viewport { width: 100%; min-width: 0; }
+      .device-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Page header ────────────────────────────────── -->
+  <header class="page-header">
+    <h1>Wireframe · [smoke] v94</h1>
+    <p>Annotated screen mockups for the spec. All screens are live HTML — no images.</p>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 1 — Desktop light mode
+  ═══════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Screen 1 — Desktop · Light mode (default)</div>
+
+    <div class="device-row">
+      <div class="device-wrap">
+        <div class="device-label">1280 × 800</div>
+        <!-- Browser chrome -->
+        <div style="position:relative;">
+          <div class="browser-chrome">
+            <div class="browser-dots">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+            </div>
+            <div class="browser-bar">index.html</div>
+          </div>
+          <div class="browser-tab">[smoke] v94</div>
+          <div class="browser-viewport">
+            <span class="hi-text">Hi.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annot-list">
+      <h3>Annotations</h3>
+      <ul>
+        <li><span class="tag">FR-004</span> Valid HTML5 — <span class="code">&lt;!DOCTYPE html&gt;</span>, <span class="code">&lt;meta charset&gt;</span>, <span class="code">&lt;meta viewport&gt;</span> present in <span class="code">&lt;head&gt;</span></li>
+        <li><span class="tag">FR-003 / FR-007</span> Greeting "Hi." is the <span class="code">&lt;h1&gt;</span> element — primary heading for accessibility &amp; SEO</li>
+        <li><span class="tag">AC-002-1</span> Browser tab shows "[smoke] v94" from <span class="code">&lt;title&gt;</span></li>
+        <li><span class="tag">D-001</span> Body uses <span class="code">display:flex; align-items:center; justify-content:center; min-height:100vh</span> for perfect centring</li>
+        <li><span class="tag">D-003</span> Background: <span class="code">#ffffff</span> · Text: <span class="code">#111111</span> · Contrast ratio ≈ 19:1 (WCAG AAA ✓)</li>
+        <li><span class="tag">SC-003</span> Entire file ≤ 10 KB — no external assets, no JS, no CDN calls</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 2 — Mobile light mode
+  ═══════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Screen 2 — Mobile · Light mode · 375 × 667</div>
+
+    <div class="device-row">
+      <div class="device-wrap">
+        <div class="device-label">iPhone-class (375 px)</div>
+        <div class="mobile-frame">
+          <div class="mobile-notch"></div>
+          <div class="mobile-viewport">
+            <span class="hi-text-sm">Hi.</span>
+          </div>
+          <div class="mobile-home"></div>
+        </div>
+      </div>
+
+      <div style="flex:1; min-width:240px;">
+        <div class="annot-list">
+          <h3>Annotations</h3>
+          <ul>
+            <li><span class="tag">FR-005 / AC-001-3</span> Viewport meta tag ensures text scales correctly — no pinch-zoom needed</li>
+            <li><span class="tag">EC-002</span> At 320 px minimum width, text wraps gracefully with no horizontal scroll</li>
+            <li><span class="tag">D-004</span> Font size in <span class="code">rem</span> units — respects OS-level text size preferences</li>
+            <li><span class="tag">AC-001-2</span> No network calls — page fully functional offline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════════
+       SCREEN 3 — Dark mode
+  ═══════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Screen 3 — Desktop · Dark mode (prefers-color-scheme: dark)</div>
+
+    <div class="device-row">
+      <div class="device-wrap">
+        <div class="device-label">1280 × 800 · Dark OS theme</div>
+        <div style="position:relative;">
+          <div class="browser-chrome" style="background:#2a2d3a; border-color:#444860;">
+            <div class="browser-dots">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+            </div>
+            <div class="browser-bar" style="background:#1e2030; border-color:#444860; color:#6a7490;">index.html</div>
+          </div>
+          <div class="browser-tab" style="background:#111111; border-color:#444860; color:#d0d4e8;">[smoke] v94</div>
+          <div class="browser-viewport dark-vp">
+            <span class="hi-text hi-text-dark">Hi.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annot-list">
+      <h3>Annotations</h3>
+      <ul>
+        <li><span class="tag">D-005 / EC-003</span> Dark palette activated by <span class="code">@media (prefers-color-scheme: dark)</span> — no JS needed</li>
+        <li><span class="tag">SC-006</span> Dark mode: background <span class="code">#111111</span>, text <span class="code">#f0f0f0</span> · Contrast ratio ≈ 16:1 (WCAG AAA ✓)</li>
+        <li><span class="tag">D-005</span> Light mode appearance unaffected — media query is purely additive</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════════
+       SPEC SUMMARY TABLE
+  ═══════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Success Criteria Reference</div>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Criterion</th>
+          <th>Target</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SC-001</td>
+          <td>No network errors on load</td>
+          <td>0 failed requests</td>
+          <td class="pass">✓ Specified</td>
+        </tr>
+        <tr>
+          <td>SC-002</td>
+          <td>Greeting visible above the fold</td>
+          <td>Within initial 1024×768 viewport</td>
+          <td class="pass">✓ Specified</td>
+        </tr>
+        <tr>
+          <td>SC-003</td>
+          <td>Minimal file size</td>
+          <td>≤ 10 KB</td>
+          <td class="pass">✓ Specified</td>
+        </tr>
+        <tr>
+          <td>SC-004</td>
+          <td>No external references</td>
+          <td>0 HTTP matches in source</td>
+          <td class="pass">✓ Specified</td>
+        </tr>
+        <tr>
+          <td>SC-005</td>
+          <td>Valid HTML5</td>
+          <td>W3C Nu: 0 errors</td>
+          <td class="pass">✓ Specified</td>
+        </tr>
+        <tr>
+          <td>SC-006</td>
+          <td>WCAG AA contrast</td>
+          <td>≥ 4.5:1 ratio</td>
+          <td class="pass">✓ Specified (≈19:1 light / ≈16:1 dark)</td>
+        </tr>
+        <tr>
+          <td>SC-007</td>
+          <td>Offline rendering</td>
+          <td>Works with network disabled</td>
+          <td class="pass">✓ Specified</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer style="max-width:900px; margin:0 auto; font-size:0.75rem; color:#9aa0b8; border-top:1px solid #dce2ef; padding-top:16px;">
+    Wireframe for <strong>[smoke] v94</strong> · Spec: <code>specs/001-smoke-hi-page/spec.md</code> · No external assets · Self-contained HTML
+  </footer>
+
+</body>
+</html>
